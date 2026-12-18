@@ -12,6 +12,8 @@
 
 .intro h1{font-size:clamp(2.25rem,6vw,4.35rem);letter-spacing:.105em;padding-left:.105em}.brand{letter-spacing:.07em}@media(max-width:420px){.intro h1{font-size:2.05rem;letter-spacing:.065em}.brand{font-size:15px;letter-spacing:.025em}.top{gap:8px}.nav{padding:6px;font-size:.8rem}}
 
+.termchoices{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.termchoices button{font-size:1.15rem}.evidence-list{max-height:630px;overflow:auto}.evidence{border-top:1px solid #d4d4d4;padding:12px 0}.evidence p{margin:7px 0;overflow-wrap:anywhere}.evidence [lang=grc],.evidence [lang=he]{font-family:Georgia,serif;font-size:1.1rem}.evidence a{font-size:.85rem}.entrysection{margin-bottom:16px}progress{accent-color:#303030;width:min(100%,350px);height:12px}.entrysection>p{overflow-wrap:anywhere}
+
 </style>
 
 </head>
@@ -24,13 +26,13 @@
 <div class="languages"><span>Português</span><button class="keyboard" data-keyboard="greek" aria-expanded="false">Ελληνικά · Grego</button><button class="keyboard" data-keyboard="hebrew" aria-expanded="false">עברית · Hebraico</button><span>Transliteração</span></div>
 <div id="keyboard" hidden></div>
 </div>
-<div class="notice"><span class="statusmark"></span><span><strong>Versão piloto</strong> · Consulta à base inicial. A investigação automática de novos termos ainda não está conectada.</span></div>
+<div class="notice"><span class="statusmark"></span><span><strong>Motor documental experimental</strong> · Pesquise termos gregos e hebraicos em fontes abertas. A interpretação acadêmica completa ainda depende de curadoria.</span></div>
 <div id="result" aria-live="polite"></div>
 </section>
 <section id="library-view" hidden><h1>Acervo de pesquisa</h1><p class="lead">Fontes primárias, dicionários e referências acadêmicas.</p><div id="library"></div></section>
-<section id="about-view" hidden><h1>Sobre o LEXICON-PHILO</h1><p class="lead">Investigação filosófica e histórico-conceitual da linguagem.</p><p class="about-credit">Concepção e curadoria científica: <strong>Fabrina Moreira</strong></p><article class="panel"><h2>Abordagem acadêmica</h2><p>O LEXICON-PHILO distingue a origem etimológica, o uso textual, a interpretação filosófica e a exegese histórico-crítica. O estudo teológico é incluído como campo de pesquisa, sem impor uma doutrina religiosa.</p><h2>Critérios de evidência</h2><ul><li>Distinguir o mesmo lema de flexões, derivados e semelhanças conceituais.</li><li>Localizar passagens na fonte primária com autor, obra e referência.</li><li>Separar anterioridade temporal de influência intelectual comprovada.</li><li>Identificar hipóteses etimológicas, datações e atribuições controversas.</li><li>Não preencher lacunas documentais com afirmações inventadas.</li></ul><h2>Estado do projeto</h2><p>Esta edição piloto possui uma base estática com o verbete μωρός. O motor de investigação, a indexação integral dos textos, os dicionários licenciados e a curadoria persistente ainda serão integrados. Nenhum PDF protegido foi publicado. Não há integração com a CCB nem identidade institucional oficial.</p></article></section>
+<section id="about-view" hidden><h1>Sobre o LEXICON-PHILO</h1><p class="lead">Investigação filosófica e histórico-conceitual da linguagem.</p><p class="about-credit">Concepção e curadoria científica: <strong>Fabrina Moreira</strong></p><article class="panel"><h2>Abordagem acadêmica</h2><p>O LEXICON-PHILO distingue a origem etimológica, o uso textual, a interpretação filosófica e a exegese histórico-crítica. O estudo teológico é incluído como campo de pesquisa, sem impor uma doutrina religiosa.</p><h2>Critérios de evidência</h2><ul><li>Distinguir o mesmo lema de flexões, derivados e semelhanças conceituais.</li><li>Localizar passagens na fonte primária com autor, obra e referência.</li><li>Separar anterioridade temporal de influência intelectual comprovada.</li><li>Identificar hipóteses etimológicas, datações e atribuições controversas.</li><li>Não preencher lacunas documentais com afirmações inventadas.</li></ul><h2>Estado do projeto</h2><p>Esta edição combina o verbete curado μωρός com buscas documentais em fontes públicas. A cobertura clássica é seletiva, a pesquisa portuguesa e a transliteração hebraica têm vocabulário inicial limitado, e a análise etimológica e histórico-exegética integral ainda depende de curadoria e integração do acervo privado. Nenhum PDF protegido foi publicado. Não há integração com a CCB nem identidade institucional oficial.</p></article></section>
 </main>
-<footer><div><strong>LEXICON-PHILO</strong><span>Investigação filosófica e histórico-conceitual · Versão piloto</span><span class="footer-credit">Concepção e curadoria científica: Fabrina Moreira</span></div><button data-view="about">Critérios de pesquisa</button></footer>
+<footer><div><strong>LEXICON-PHILO</strong><span>Investigação filosófica e histórico-conceitual · Motor documental experimental</span><span class="footer-credit">Concepção e curadoria científica: Fabrina Moreira</span></div><button data-view="about">Critérios de pesquisa</button></footer>
 <script>
 window.LEXICON_ENTRIES = [{
 id:"moros",lemma:"μωρός",translit:"mōrós",gloss:"Insensato · tolo · imprudente",language:"Grego antigo",status:"Verbete piloto · revisão bibliográfica pendente",
@@ -49,6 +51,110 @@ sections:[
 
 </script>
 <script>
+/* LEXICON-PHILO: source retrieval, not generated scholarship. */
+window.LexiconEngine=(()=>{
+ const norm=s=>String(s).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}\p{N}]/gu,'');
+ const greek=s=>/[\u0370-\u03ff\u1f00-\u1fff]/u.test(s), hebrew=s=>/[\u0590-\u05ff]/u.test(s);
+ const trMap={α:'a',β:'b',γ:'g',δ:'d',ε:'e',ζ:'z',η:'e',θ:'th',ι:'i',κ:'k',λ:'l',μ:'m',ν:'n',ξ:'x',ο:'o',π:'p',ρ:'r',σ:'s',τ:'t',υ:'y',φ:'ph',χ:'ch',ψ:'ps',ω:'o'};
+ const translit=s=>[...norm(s)].map(c=>trMap[c]??c).join('');
+ const latinKey=s=>norm(s).replace(/ph/g,'f').replace(/kh/g,'ch').replace(/y/g,'u');
+ const transMatch=(word,q)=>[translit(word),...(String(word).normalize('NFD').includes('\u0314')?['h'+translit(word)]:[])].some(x=>latinKey(x)===latinKey(q));
+ const aliases={
+ 'amor':['ἀγάπη','φιλία','ἔρως','אהבה'],'verdade':['ἀλήθεια','אמת'],'justiça':['δικαιοσύνη','צדק','משפט'],'sabedoria':['σοφία','חכמה'],'prudência':['φρόνησις'],'liberdade':['ἐλευθερία'],'alma':['ψυχή','נפש'],'razão':['λόγος','νοῦς'],'palavra':['λόγος','ῥῆμα','דבר'],'paz':['εἰρήνη','שלום'],'fé':['πίστις','אמונה'],'virtude':['ἀρετή'],'conhecimento':['γνῶσις','ἐπιστήμη','דעת'],'esperança':['ἐλπίς','תקוה'],'graça':['χάρις','חן'],'espírito':['πνεῦμα','רוח'],'vida':['ζωή','βίος','חיים'],'morte':['θάνατος','מות'],'lei':['νόμος','תורה'],'discernimento':['διάκρισις'],'justo':['δίκαιος','צדיק'],'insensato':['μωρός','ἄφρων','כסיל'],'tolo':['μωρός','ἄφρων','כסיל'],'louco':['μωρός','ἄφρων'],'bem':['ἀγαθός','טוב'],'mal':['κακός','רע'],'pecado':['ἁμαρτία','חטא'],'perdão':['ἄφεσις','סלח'],'misericórdia':['ἔλεος','חסד'],'humildade':['ταπεινοφροσύνη'],'coragem':['ἀνδρεία'],'felicidade':['εὐδαιμονία'],'tempo':['χρόνος','καιρός','עת'],'deus':['θεός','אלהים'],'homem':['ἄνθρωπος','אדם'],'mulher':['γυνή','אשה'],'luz':['φῶς','אור'],'trevas':['σκότος','חשך'],'coração':['καρδία','לב'],'mente':['νοῦς'],'shalom':['שלום'],'ruach':['רוח'],'ruah':['רוח'],'nephesh':['נפש'],'nefesh':['נפש'],'torah':['תורה'],'tora':['תורה'],'emet':['אמת'],'hesed':['חסד'],'chesed':['חסד'],'hokhmah':['חכמה'],'chokmah':['חכמה'],'dabar':['דבר'],'elohim':['אלהים'],'adam':['אדם'],'ahavah':['אהבה'],'emunah':['אמונה']
+ };
+ const aliasMap=new Map(Object.entries(aliases).map(([k,v])=>[norm(k),v]));
+ const nt='Mt Mk Lk Jn Ac Ro 1Co 2Co Ga Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Re'.split(' ');
+ const ntNames='Mateus|Marcos|Lucas|João|Atos|Romanos|1 Coríntios|2 Coríntios|Gálatas|Efésios|Filipenses|Colossenses|1 Tessalonicenses|2 Tessalonicenses|1 Timóteo|2 Timóteo|Tito|Filemom|Hebreus|Tiago|1 Pedro|2 Pedro|1 João|2 João|3 João|Judas|Apocalipse'.split('|');
+ const ot='Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal'.split(' ');
+ const otNames='Gênesis|Êxodo|Levítico|Números|Deuteronômio|Josué|Juízes|Rute|1 Samuel|2 Samuel|1 Reis|2 Reis|1 Crônicas|2 Crônicas|Esdras|Neemias|Ester|Jó|Salmos|Provérbios|Eclesiastes|Cântico dos Cânticos|Isaías|Jeremias|Lamentações|Ezequiel|Daniel|Oseias|Joel|Amós|Obadias|Jonas|Miqueias|Naum|Habacuque|Sofonias|Ageu|Zacarias|Malaquias'.split('|');
+ const classics=[
+ ['Platão','Apologia de Sócrates','séc. IV a.C.','tlg0059','tlg002','2'],
+ ['Platão','Críton','séc. IV a.C.','tlg0059','tlg003','2'],
+ ['Platão','Fédon','séc. IV a.C.','tlg0059','tlg004','2'],
+ ['Platão','Banquete','séc. IV a.C.','tlg0059','tlg011','2'],
+ ['Platão','República','séc. IV a.C.','tlg0059','tlg030','2'],
+ ['Aristóteles','Ética a Nicômaco','séc. IV a.C.','tlg0086','tlg010','1'],
+ ['Aristóteles','Política','séc. IV a.C.','tlg0086','tlg035','1'],
+ ['Xenofonte','Memoráveis','séc. IV a.C.','tlg0032','tlg002','1']
+ ];
+ const repos={nt:'morphgnt/sblgnt',ot:'openscriptures/morphhb',cl:'PerseusDL/canonical-greekLit'};
+ const src=(repo,path)=>'https://github.com/'+repo+'/blob/master/'+path;
+ const cache=new Map();
+ async function read(repo,path,branch='master'){
+  const key=repo+'/'+branch+'/'+path;if(cache.has(key))return cache.get(key);
+  const p=(async()=>{for(const u of ['https://cdn.jsdelivr.net/gh/'+repo+'@'+branch+'/'+path,'https://raw.githubusercontent.com/'+repo+'/'+branch+'/'+path]){
+   const c=new AbortController(), timer=setTimeout(()=>c.abort(),12000);
+   try{const r=await fetch(u,{signal:c.signal});if(r.ok){const t=await r.text();if(t&&!/^<!doctype html/i.test(t))return t;}}catch{}finally{clearTimeout(timer);}
+  }throw Error('Fonte indisponível');})();cache.set(key,p);try{return await p;}catch(e){cache.delete(key);throw e;}
+ }
+ const xml=t=>{let d=new DOMParser().parseFromString(t,'application/xml');if(d.getElementsByTagName('parsererror').length)throw Error('XML inválido');return d;};
+ const elements=(el,tag)=>Array.from(el.getElementsByTagNameNS('*',tag));
+ function parseNT(t,term,book,path){
+  const q=norm(term),direct=greek(term),isMatch=s=>direct?norm(s)===q:transMatch(s,q);
+  const groups=new Map(), matches=[];
+  for(const row of t.split(/\r?\n/)){const a=row.trim().split(/\s+/);if(a.length<7||!/^\d{6}$/.test(a[0]))continue;
+   const [ref,pos,morph,text,word,normal,lemma]=a;
+   if(!groups.has(ref))groups.set(ref,[]);groups.get(ref).push(text);
+   if([word,normal,lemma].some(isMatch))matches.push({ref,lemma,word,morph,pos});
+  }
+  if(!groups.size)throw Error('Formato MorphGNT inesperado');
+  // A busca por uma flexão também identifica o lema nessa edição; sem extrapolar para outros livros.
+  return matches.map(m=>({...m,reference:book+' '+Number(m.ref.slice(2,4))+':'+Number(m.ref.slice(4,6)),excerpt:groups.get(m.ref).join(' '),url:src(repos.nt,path)}));
+ }
+ function parseOT(t,term,book,path){
+  const q=norm(term),d=xml(t),result=[],verses=elements(d,'verse');if(!verses.length)throw Error('Formato OSIS inesperado');
+  for(const v of verses){const ws=elements(v,'w');for(const w of ws){const form=w.textContent.trim(),parts=form.split('/');if(norm(form)!==q&&!parts.some(p=>norm(p)===q))continue;
+   const id=v.getAttribute('osisID')||'';result.push({reference:book+' '+id.split('.').slice(1).join(':'),word:form,lemma:w.getAttribute('lemma')||'',morph:w.getAttribute('morph')||'',excerpt:ws.map(x=>x.textContent.replace(/\//g,'')).join(' '),url:src(repos.ot,path)});
+  }}return result;
+ }
+ function parseClassic(t,terms,work,path){
+  const d=xml(t),body=elements(d,'body')[0];if(!body)throw Error('Texto TEI sem corpo');
+  const targets=new Set(terms.filter(greek).map(norm)),trans=new Set(terms.filter(x=>!greek(x)).map(x=>latinKey(x)));
+  const result=[];let ref='',book='',buf=[],section=0;const hit=w=>targets.has(norm(w))||[...trans].some(q=>transMatch(w,q));
+  function flush(){if(!buf.length)return;section++;const full=buf.join(' ').replace(/\s+/g,' ').trim(),words=[...full.matchAll(/[\p{Script=Greek}\p{M}]+/gu)];
+   const i=words.findIndex(w=>hit(w[0]));if(i>=0)result.push({reference:ref?[book,ref].filter(Boolean).join(' · '):'segmento digital '+section,word:words[i][0],excerpt:full.slice(words[Math.max(0,i-8)].index,words[Math.min(words.length-1,i+9)].index+words[Math.min(words.length-1,i+9)][0].length),author:work[0],work:work[1],date:work[2],url:src(repos.cl,path)});
+   buf=[];
+  }
+  function walk(n){if(n.nodeType===3){buf.push(n.nodeValue);return;}if(n.nodeType!==1)return;
+   const tag=n.localName;if(['note','bibl','head','speaker'].includes(tag))return;
+   if(tag==='milestone'){const unit=n.getAttribute('unit'),num=n.getAttribute('n');if(num&&['section','page','chapter','line'].includes(unit)){flush();ref=unit+' '+num;}return;}
+   if(/^div\d*$/.test(tag)&&n.getAttribute('n')){flush();const type=n.getAttribute('subtype')||n.getAttribute('type')||'divisão';if(type==='book'){book='livro '+n.getAttribute('n');ref='';}else{ref=type+' '+n.getAttribute('n');}}
+   if(tag==='p')flush();for(const ch of n.childNodes)walk(ch);if(tag==='p')flush();
+  }walk(body);flush();return result;
+ }
+ async function pool(tasks,progress=()=>{}){let i=0,done=0;const out=[],failed=[];await Promise.all(Array.from({length:Math.min(6,tasks.length)},async()=>{while(i<tasks.length){const task=tasks[i++];try{const data=await task.run();out.push({id:task.id,data});}catch(e){failed.push(task.id);}finally{progress(++done,tasks.length);}}}));return {out,failed,total:tasks.length};}
+ function options(term){return aliasMap.get(norm(term))||null;}
+ async function investigate(term,progress){
+  const isHeb=hebrew(term),isGreek=greek(term);const tasks=isHeb?ot.map((b,i)=>({id:otNames[i],run:async()=>{const p='wlc/'+b+'.xml';return parseOT(await read(repos.ot,p),term,otNames[i],p);}})):nt.map((b,i)=>({id:ntNames[i],run:async()=>{const p=(61+i)+'-'+b+'-morphgnt.txt';return parseNT(await read(repos.nt,p),term,ntNames[i],p);}}));
+  const primary=await pool(tasks,(n,m)=>progress('Consultando corpus bíblico: '+n+'/'+m));
+  const rows=primary.out.flatMap(x=>x.data).sort((a,b)=>tasks.findIndex(x=>a.reference.startsWith(x.id+' '))-tasks.findIndex(x=>b.reference.startsWith(x.id+' '))||a.reference.localeCompare(b.reference,'pt',{numeric:true}));
+  const lemmas=[...new Set(rows.map(x=>x.lemma).filter(Boolean))];
+  let classical=null; if(!isHeb){const targets=[term,...lemmas];const jobs=classics.map(w=>({id:w[0]+' — '+w[1],run:async()=>{const p='data/'+w[3]+'/'+w[4]+'/'+w[3]+'.'+w[4]+'.perseus-grc'+w[5]+'.xml';return parseClassic(await read(repos.cl,p),targets,w,p);}}));classical=await pool(jobs,(n,m)=>progress('Consultando textos filosóficos: '+n+'/'+m));}
+  return {term,isHeb,isGreek,rows,lemmas,primary,classical};
+ }
+ async function lookupLSJ(term){
+  const repo='rightingale/lexicon-lsj', branch='main', index=JSON.parse(await read(repo,'index.json',branch));
+  const q=norm(term), matched=Object.entries(index).filter(([k])=>greek(term)?norm(k)===q:transMatch(k,q)).slice(0,10);
+  const results=[];
+  for(const [key,raw] of matched){const pairs=Array.isArray(raw)&&typeof raw[0]==='string'?[raw]:Array.isArray(raw)?raw:[];
+   for(const pair of pairs){if(!Array.isArray(pair)||pair.length<2)continue;const [chunk,id]=pair;
+    if(!/^[\p{L}\p{N}_.-]+$/u.test(String(chunk)))continue;
+    const path='chunks/'+chunk+(String(chunk).endsWith('.json')?'':'.json');
+    const json=JSON.parse(await read(repo,path,branch));const entry=json[id]??json.entries?.[id];if(!entry)continue;
+    let value=typeof entry==='string'?entry:entry.html??entry.body??entry.text??entry.content??entry.definition;
+    if(Array.isArray(value))value=value.map(x=>typeof x==='string'?x:x.text||'').join(' ');
+    if(typeof value!=='string')continue;
+    // Never inject remote markup into the application.
+    const txt=new DOMParser().parseFromString(value,'text/html').body.textContent.replace(/\s+/g,' ').trim();
+    if(txt)results.push({head:key,text:txt.slice(0,2200),url:'https://github.com/'+repo+'/blob/main/'+path});
+   }
+  }return results;
+ }
+ return {norm,translit,options,investigate,parseNT,parseOT,parseClassic,lookupLSJ,aliases};
+})();
+
+</script>
+<script>
 const $=s=>document.querySelector(s);
 const entries=window.LEXICON_ENTRIES;
 const normalize=s=>String(s).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ').trim().replace(/\s+/g,' ');
@@ -57,14 +163,38 @@ const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const keyboard={greek:'α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ ς τ υ φ χ ψ ω ά έ ή ί ό ύ ώ'.split(' '),hebrew:'א ב ג ד ה ו ז ח ט י כ ך ל מ ם נ ן ס ע פ ף צ ץ ק ר ש ת'.split(' ')};
 function showView(v){['search','library','about'].forEach(x=>$('#'+x+'-view').hidden=x!==v);document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'});}
 function showResult(q,update=true){const term=q.trim();if(!term)return;$('#term').value=term;const matches=find(term); if(update){const u=new URL(location.href);u.searchParams.set('q',term);history.replaceState({},'',u);}
- if(!matches.length){$('#result').innerHTML='<article class="panel empty"><h2>Termo ainda não cadastrado</h2><p>Não localizamos <strong>'+escapeHtml(term)+'</strong> na base piloto. Isso não significa que a palavra não exista ou que não haja ocorrências históricas. A pesquisa automatizada em novas fontes está pendente.</p><p>Para consultar os acervos de referência:</p><div class="source-links"><a href="https://atlas.perseus.tufts.edu/" target="_blank" rel="noopener">Perseus — textos e léxicos gregos</a><a href="https://www.sefaria.org/texts" target="_blank" rel="noopener">Sefaria — textos hebraicos</a></div><p class="muted">As fontes externas têm seus próprios critérios editoriais. Não são resultados verificados desta busca.</p><button class="outline" data-example="moros">Consultar o verbete piloto</button></article>';return;}
+ if(!matches.length){openInvestigation(term);return;} searchGeneration++;
 const e=matches[0];$('#result').innerHTML='<div class="resultgrid"><aside class="toc"><h2>Neste verbete</h2>'+e.sections.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'</aside><article><div class="entryheader"><div><div class="eyebrow">'+e.language+' · adjetivo</div><h2 lang="grc">'+e.lemma+'</h2><div class="muted">'+e.translit+'</div><div class="translation">'+e.gloss+'</div><span class="tag">'+e.status+'</span></div><div class="entryactions"><button class="outline" id="copy">Copiar link</button><button class="outline" id="print">Imprimir / PDF</button></div></div>'+e.sections.map(s=>'<section class="entrysection" id="'+s[0]+'"><h3>'+s[1]+'</h3>'+s[2]+'</section>').join('')+'<div id="feedback" class="feedback" role="status"></div></article></div>';
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#copy').textContent='Link copiado';setTimeout(()=>$('#copy').textContent='Copiar link',1800);}catch{prompt('Copie o endereço:',location.href);}};
 $('#print').onclick=()=>window.print();
 }
+let searchGeneration=0;
+function openInvestigation(term,force=false){
+ const generation=++searchGeneration, opts=LexiconEngine.options(term);
+ if(opts&&!force){$('#result').innerHTML='<article class="panel"><h2>'+escapeHtml(term)+'</h2><p>Selecione o termo original a investigar. São correspondências iniciais, não traduções equivalentes em todos os contextos.</p><div class="termchoices">'+opts.map(x=>'<button class="outline" data-investigate="'+escapeHtml(x)+'">'+escapeHtml(x)+'</button>').join('')+'</div></article>';return;}
+ $('#result').innerHTML='<article class="panel"><h2>'+escapeHtml(term)+'</h2><p id="investigation-status" role="status">Conectando às fontes primárias…</p><progress aria-label="Consulta em andamento"></progress><p class="muted">A primeira pesquisa pode demorar. As fontes são consultadas diretamente, sem enviar seus PDFs.</p></article>';
+ LexiconEngine.investigate(term,msg=>{if(generation===searchGeneration&&$('#investigation-status'))$('#investigation-status').textContent=msg;}).then(r=>{if(generation===searchGeneration)renderInvestigation(r);}).catch(()=>{if(generation===searchGeneration)$('#result').innerHTML='<article class="panel"><h2>Consulta interrompida</h2><p>Não foi possível concluir a pesquisa. Tente novamente.</p></article>';});
+}
+const link=(u,label)=>'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(label)+'</a>';
+function coverage(r){return '<p class="muted">Cobertura: '+(r.total-r.failed.length)+' de '+r.total+' arquivos consultados.'+(r.failed.length?' Fontes indisponíveis: '+escapeHtml(r.failed.join(', '))+'.':'')+'</p>';}
+function renderInvestigation(r){
+ const {term,isHeb,rows,lemmas,primary,classical}=r, l=lemmas[0]||term;
+ const refs=isHeb?link('https://openscriptures.github.io/HebrewLexicon/','Brown–Driver–Briggs / OSHB — léxico hebraico'):link('https://logeion.uchicago.edu/'+encodeURIComponent(l),'Logeion — LSJ e outros léxicos')+' · '+link('https://apps.perseids.org/lsj/','LSJ — edição digital integral');
+ const crows=classical?classical.out.flatMap(x=>x.data):[];
+ const html='<div class="entryheader"><div><div class="eyebrow">Investigação documental · '+(isHeb?'Hebraico':'Grego')+'</div><h2>'+escapeHtml(term)+'</h2><p class="muted">'+(isHeb?'Busca de forma gráfica; códigos lexicais da edição.':(r.isGreek?'Busca por forma ou lema; diacríticos desconsiderados.':'Entrada latina interpretada como transliteração grega. Português fora do vocabulário inicial ainda não tem busca reversa automática.'))+'</p></div><button type="button" class="outline" id="print">Imprimir / PDF</button></div>'
+ +'<section class="entrysection"><h3>1. Identificação lexical e morfologia</h3>'+(lemmas.length?'<p><strong>'+(isHeb?'Identificadores lexicais':'Lemas identificados')+':</strong> '+escapeHtml(lemmas.slice(0,50).join(' · '))+'</p>':'<p>Nenhum lema identificado nas fontes bíblicas recuperadas. Isso não prova inexistência.</p>')+(rows.length?'<p><strong>Formas encontradas:</strong> '+escapeHtml([...new Set(rows.map(x=>x.word))].slice(0,30).join(' · '))+'</p><p class="muted">Os códigos de morfologia são os da edição original, exibidos nas ocorrências abaixo.</p>':'')+'</section>'
+ +'<section class="entrysection"><h3>2. Etimologia comentada e semântica histórica</h3><p>Consulta lexical de referência: '+refs+'. A reconstrução da origem e a interpretação semântica não são geradas automaticamente nesta versão.</p>'+(!isHeb?'<button class="outline" id="lsj">Buscar verbete no LSJ (inglês)</button><div id="lsj-result" aria-live="polite"></div>':'')+'</section>'
+ +'<section class="entrysection"><h3>3. Anterioridade filosófica e evidências textuais</h3>'+(classical?coverage(classical)+'<p>'+crows.length+' segmentos com correspondência gráfica ou transliteração na seleção clássica. A busca não inclui todas as flexões clássicas nem comprova equivalência conceitual ou influência histórica.</p>'+(crows.length?'<div class="evidence-list">'+crows.slice(0,60).map(x=>'<div class="evidence"><strong>'+escapeHtml(x.author+' — '+x.work)+'</strong><span class="muted"> '+escapeHtml(x.date+' · '+x.reference)+'</span><p lang="grc">'+escapeHtml(x.excerpt)+'</p>'+link(x.url,'Texto de origem — Perseus')+'</div>').join('')+'</div>':'<p>Nenhuma correspondência nessa seleção recuperada.</p>'):'<p>A busca de fontes filosóficas hebraicas ainda não foi integrada.</p>')+'</section>'
+ +'<section class="entrysection"><h3>4. Ocorrências bíblicas e evidências textuais</h3>'+coverage(primary)+'<p>'+rows.length+' ocorrências localizadas nos arquivos recuperados. '+(rows.length>100?'Exibindo as primeiras 100.':'')+'</p><div class="evidence-list">'+rows.slice(0,100).map(x=>'<div class="evidence"><strong>'+escapeHtml(x.reference)+'</strong><span class="muted"> · '+escapeHtml(x.word+' · '+x.morph)+'</span><p lang="'+(isHeb?'he':'grc')+'" '+(isHeb?'dir="rtl"':'')+'>'+escapeHtml(x.excerpt)+'</p>'+link(x.url,'Arquivo da edição original')+'</div>').join('')+'</div></section>'
+ +'<section class="entrysection"><h3>5. Contexto histórico, exegese e tradução</h3><p>As referências acima permitem localizar a passagem. Autoria, datação, gênero literário, comparação de traduções e estudo histórico-exegético ainda exigem pesquisa e curadoria; nenhuma conclusão interpretativa foi inferida automaticamente.</p></section>'
+ +'<section class="entrysection"><h3>Fontes e critérios de pesquisa</h3><p>'+ (isHeb?'Original work of the Open Scriptures Hebrew Bible available at '+link('https://github.com/openscriptures/morphhb','github.com/openscriptures/morphhb')+' (morfologia CC BY 4.0).':'Texto SBLGNT © 2010 Society of Biblical Literature e Logos Bible Software; '+link('https://github.com/morphgnt/sblgnt','MorphGNT')+' (anotação morfológica CC BY-SA); '+link('https://github.com/PerseusDL/canonical-greekLit','Perseus Digital Library / Canonical Greek Literature')+' (edições com atribuição, conforme licença indicada em cada arquivo).')+'</p><p class="muted">Busca documental experimental. Os dicionários privados da curadoria não estão acessíveis ao motor público.</p></section>';
+ $('#result').innerHTML=html;$('#print').onclick=()=>window.print();
+ if($('#lsj'))$('#lsj').onclick=async()=>{const box=$('#lsj-result'),button=$('#lsj');button.disabled=true;box.textContent='Consultando índice lexical…';try{const found=await LexiconEngine.lookupLSJ(l);box.innerHTML=found.length?found.map(x=>'<div class="evidence"><strong>'+escapeHtml(x.head)+'</strong><p>'+escapeHtml(x.text)+'</p>'+link(x.url,'Edição digital LSJ — fonte')+'</div>').join('')+'<p class="muted">LSJ, 9ª ed. (1940), digitalização Perseus / revisão Helma Dik e Logeion. Trecho em inglês, não comentário etimológico próprio.</p>':'<p>Não foi possível recuperar uma entrada legível. Consulte o LSJ pelos links acima.</p>';}catch{box.textContent='Fonte lexical indisponível neste momento. Use os links de referência.';}finally{button.disabled=false;}};
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-investigate]');if(b){showResult(b.dataset.investigate);}});
 $('#search').addEventListener('submit',e=>{e.preventDefault();showResult($('#term').value);});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.view)showView(b.dataset.view);if(b.dataset.example){showView('search');showResult(b.dataset.example);}if(b.dataset.keyboard){const kb=$('#keyboard'),isOpen=!kb.hidden&&kb.dataset.current===b.dataset.keyboard;document.querySelectorAll('.keyboard').forEach(x=>x.setAttribute('aria-expanded','false'));kb.hidden=isOpen;if(!isOpen){kb.dataset.current=b.dataset.keyboard;b.setAttribute('aria-expanded','true');kb.innerHTML=keyboard[b.dataset.keyboard].map(l=>'<button type="button" data-letter="'+l+'">'+l+'</button>').join('')+'<button type="button" data-letter="delete" aria-label="Apagar">⌫</button>';}}if(b.dataset.letter){const i=$('#term'),a=i.selectionStart??i.value.length,z=i.selectionEnd??a;if(b.dataset.letter==='delete'){i.setRangeText('',a===z?Math.max(0,a-1):a,z,'end');}else i.setRangeText(b.dataset.letter,a,z,'end');i.focus();}});
-$('#library').innerHTML='<article class="panel sourcegroup"><h2>Fontes utilizadas no piloto</h2><ul><li><a href="https://atlas.perseus.tufts.edu/" target="_blank" rel="noopener">Perseus / Scaife ATLAS</a> — textos gregos e LSJ.</li><li><a href="https://bailly.app/" target="_blank" rel="noopener">Bailly</a> — léxico grego-francês.</li><li><a href="https://www.biblegateway.com/passage/?search=Matthew+25%3A1-13&amp;version=SBLGNT" target="_blank" rel="noopener">SBL Greek New Testament</a> — texto grego.</li><li>Oxford Bibliographies e comentários exegéticos — consultar referências do verbete.</li></ul><button class="outline" data-example="moros">Abrir μωρός</button></article><article class="panel sourcegroup"><h2>Biblioteca de referência da curadora</h2><p>Identificada para futura integração, ainda não indexada. Edições e cobertura serão conferidas antes da inclusão. Não há arquivos para download nesta área.</p><ul><li>Grego: Chantraine, Beekes, Liddell–Scott–Jones, Cambridge Greek Lexicon e Peters.</li><li>Filosofia: Abbagnano, Lalande e Barbara Cassin.</li><li>Hebraico e aramaico: Klein, HALOT, Dictionary of Classical Hebrew e Hoftijzer–Jongeling.</li><li>Latim e português: Ernout–Meillet, Lewis &amp; Short e Antenor Nascentes.</li></ul></article>';
+$('#library').innerHTML='<article class="panel sourcegroup"><h2>Fontes utilizadas na investigação</h2><ul><li><a href="https://atlas.perseus.tufts.edu/" target="_blank" rel="noopener">Perseus / Scaife ATLAS</a> — textos gregos e LSJ.</li><li><a href="https://bailly.app/" target="_blank" rel="noopener">Bailly</a> — léxico grego-francês.</li><li><a href="https://www.biblegateway.com/passage/?search=Matthew+25%3A1-13&amp;version=SBLGNT" target="_blank" rel="noopener">SBL Greek New Testament</a> — texto grego.</li><li><a href="https://github.com/morphgnt/sblgnt" target="_blank" rel="noopener">MorphGNT</a> — pesquisa morfológica no Novo Testamento.</li><li><a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible</a> — pesquisa no texto hebraico.</li><li><a href="https://github.com/PerseusDL/canonical-greekLit" target="_blank" rel="noopener">Perseus</a> — seleção de textos clássicos.</li><li>Oxford Bibliographies e comentários exegéticos — consultar referências do verbete.</li></ul><button class="outline" data-example="moros">Abrir μωρός</button></article><article class="panel sourcegroup"><h2>Biblioteca de referência da curadora</h2><p>Acervo privado da curadoria; parte foi indexada separadamente, mas ainda não está conectada ao motor público. Não há arquivos para download nesta área.</p><ul><li>Grego: Chantraine, Beekes, Liddell–Scott–Jones, Cambridge Greek Lexicon e Peters.</li><li>Filosofia: Abbagnano, Lalande e Barbara Cassin.</li><li>Hebraico e aramaico: Klein, HALOT, Dictionary of Classical Hebrew e Hoftijzer–Jongeling.</li><li>Latim e português: Ernout–Meillet, Lewis &amp; Short e Antenor Nascentes.</li></ul></article>';
 const initialQuery = new URLSearchParams(location.search).get('q');
 if (initialQuery && initialQuery.trim()) showResult(initialQuery,false);
 
