@@ -12,11 +12,23 @@ window.LexiconPassage=(()=>{
  }
  function parseGreek(t,ch){const g=new Map();for(const row of t.split(/\r?\n/)){const a=row.trim().split(/\s+/);if(a.length<7||!/^\d{6}$/.test(a[0])||Number(a[0].slice(2,4))!==ch)continue;const n=Number(a[0].slice(4,6));if(!g.has(n))g.set(n,[]);g.get(n).push({text:a[3],word:a[4],lemma:a[6],pos:a[1],morph:a[2]});}return [...g].map(([verse,tokens])=>({verse,tokens}));}
  function parseHebrew(t,ch){return E.elements(E.xml(t),'verse').filter(v=>Number((v.getAttribute('osisID')||'').split('.')[1])===ch).map(v=>({verse:Number(v.getAttribute('osisID').split('.')[2]),tokens:E.elements(v,'w').map(w=>({text:w.textContent.replace(/\//g,''),word:w.textContent.replace(/\//g,''),lemma:w.getAttribute('lemma')||'',morph:w.getAttribute('morph')||''}))}));}
- async function translation(book,chapter){
-  const url=new URL('https://datasets-server.huggingface.co/filter');url.search=new URLSearchParams({dataset:'k-mktr/biblia_livre_pt',config:'default',split:'train',where:'"book_number"='+book.number+' AND "chapter"='+chapter,length:'100',offset:'0'});
-  const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);
-  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('Tradução indisponível');const d=await r.json();if(!Array.isArray(d.rows))throw Error('Formato não reconhecido');return new Map(d.rows.map(x=>[Number(x.row.verse_number),x.row.text]));}finally{clearTimeout(timer);}
+ const codes='GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
+ const interRepo='josafams/biblia-interlinear';
+ function parseInterlinear(raw,code,chapter){
+  const m=raw.trim().match(/^__cap\("([A-Z0-9]+\.\d+)",\s*(\{[\s\S]*\})\);?$/);
+  if(!m||m[1]!==code+'.'+chapter)throw Error('Formato de capítulo desconhecido');
+  const d=JSON.parse(m[2]);if(d.book!==code||Number(d.chapter)!==chapter||!Array.isArray(d.v))throw Error('Capítulo divergente');
+  return new Map(d.v.filter(v=>Number.isInteger(v.n)&&typeof v.b==='string').map(v=>[v.n,{text:v.b,tokens:Array.isArray(v.w)?v.w:[],align:Array.isArray(v.a)?v.a:[],source:'https://github.com/'+interRepo+'/blob/gh-pages/dados/cap/'+code+'/'+chapter+'.js'}]));
  }
+ const interCache=new Map();
+ async function interlinear(book,chapter){
+  const code=codes[book.number-1],key=code+'.'+chapter;
+  if(!interCache.has(key)){const p=E.read(interRepo,'dados/cap/'+code+'/'+chapter+'.js','gh-pages').then(raw=>parseInterlinear(raw,code,chapter));interCache.set(key,p);p.catch(()=>interCache.delete(key));}
+  return interCache.get(key);
+ }
+ async function translation(book,chapter){const m=await interlinear(book,chapter);return new Map([...m].map(([n,x])=>[n,x.text]));}
+ async function verseTranslation(reference){const r=parseReference(reference);return (await interlinear(r.book,r.chapter)).get(r.start)||null;}
+ function equivalent(r,data){if(!data)return [];const lemma=E.norm(r.lemma),form=E.norm(r.word);return [...new Set(data.tokens.filter(t=>Array.isArray(t)&&(E.norm(t[0])===form||E.norm(t[5])===lemma)).map(t=>t[2]).filter(x=>typeof x==='string'&&x.trim()))];}
  async function load(input){
   const ref=parseReference(input),b=ref.book,repo=b.lang==='gr'?'morphgnt/sblgnt':'openscriptures/morphhb',path=b.lang==='gr'?(61+b.index)+'-'+b.code+'-morphgnt.txt':'wlc/'+b.code+'.xml';
   const [o,p]=await Promise.allSettled([E.read(repo,path),translation(b,ref.chapter)]);
@@ -29,5 +41,5 @@ window.LexiconPassage=(()=>{
   for(const v of all)v.pt=map.get(v.verse)||null;
   return {...ref,all,verses,source:'https://github.com/'+repo+'/blob/master/'+path,translationOK:map.size>0};
  }
- return {books,parseReference,parseGreek,parseHebrew,load,translation};
+ return {books,parseReference,parseGreek,parseHebrew,load,translation,parseInterlinear,verseTranslation,equivalent};
 })();
