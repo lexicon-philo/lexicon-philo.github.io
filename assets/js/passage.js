@@ -28,7 +28,20 @@ window.LexiconPassage=(()=>{
  }
  async function translation(book,chapter){const m=await interlinear(book,chapter);return new Map([...m].map(([n,x])=>[n,x.text]));}
  async function verseTranslation(reference){const r=parseReference(reference);return (await interlinear(r.book,r.chapter)).get(r.start)||null;}
- function equivalent(r,data){if(!data)return [];const lemma=E.norm(r.lemma),form=E.norm(r.word);return [...new Set(data.tokens.filter(t=>Array.isArray(t)&&(E.norm(t[0])===form||E.norm(t[5])===lemma)).map(t=>t[2]).filter(x=>typeof x==='string'&&x.trim()))];}
+ function matchingIndexes(r,data){
+  if(!data)return [];const lemma=r.lemma?E.norm(r.lemma):'',form=r.word?E.norm(r.word):'';
+  return data.tokens.map((t,i)=>Array.isArray(t)&&((form&&E.norm(t[0])===form)||(lemma&&E.norm(t[5])===lemma))?i:-1).filter(i=>i>=0);
+ }
+ function equivalent(r,data){return [...new Set(matchingIndexes(r,data).map(i=>data.tokens[i][2]).filter(x=>typeof x==='string'&&x.trim()))];}
+ function alignedRanges(r,data){
+  if(!data||typeof data.text!=='string')return [];const indexes=new Set(matchingIndexes(r,data)),segments=[];
+  for(const row of data.align||[]){if(!Array.isArray(row)||!indexes.has(row[0]))continue;
+   for(let i=1;i+1<row.length;i+=2){const start=row[i],end=row[i+1];if(Number.isInteger(start)&&Number.isInteger(end)&&start>=0&&end>start&&end<=data.text.length)segments.push([start,end]);}
+  }
+  segments.sort((a,b)=>a[0]-b[0]);const merged=[];
+  for(const x of segments){const last=merged.at(-1);if(last&&x[0]<=last[1])last[1]=Math.max(last[1],x[1]);else merged.push(x.slice());}
+  return merged;
+ }
  async function load(input){
   const ref=parseReference(input),b=ref.book,repo=b.lang==='gr'?'morphgnt/sblgnt':'openscriptures/morphhb',path=b.lang==='gr'?(61+b.index)+'-'+b.code+'-morphgnt.txt':'wlc/'+b.code+'.xml';
   const [o,p]=await Promise.allSettled([E.read(repo,path),translation(b,ref.chapter)]);
@@ -41,5 +54,5 @@ window.LexiconPassage=(()=>{
   for(const v of all)v.pt=map.get(v.verse)||null;
   return {...ref,all,verses,source:'https://github.com/'+repo+'/blob/master/'+path,translationOK:map.size>0};
  }
- return {books,parseReference,parseGreek,parseHebrew,load,translation,parseInterlinear,verseTranslation,equivalent};
+ return {books,parseReference,parseGreek,parseHebrew,load,translation,parseInterlinear,verseTranslation,equivalent,alignedRanges};
 })();

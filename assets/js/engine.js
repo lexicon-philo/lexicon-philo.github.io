@@ -7,7 +7,7 @@ window.LexiconEngine=(()=>{
  const latinKey=s=>norm(s).replace(/ph/g,'f').replace(/kh/g,'ch').replace(/y/g,'u');
  const transMatch=(word,q)=>[translit(word),...(String(word).normalize('NFD').includes('\u0314')?['h'+translit(word)]:[])].some(x=>latinKey(x)===latinKey(q));
  const aliases={
- 'amor':['ἀγάπη','φιλία','ἔρως','אהבה'],'verdade':['ἀλήθεια','אמת'],'justiça':['δικαιοσύνη','צדק','משפט'],'sabedoria':['σοφία','חכמה'],'prudência':['φρόνησις'],'liberdade':['ἐλευθερία'],'alma':['ψυχή','נפש'],'razão':['λόγος','νοῦς'],'palavra':['λόγος','ῥῆμα','דבר'],'paz':['εἰρήνη','שלום'],'fé':['πίστις','אמונה'],'virtude':['ἀρετή'],'conhecimento':['γνῶσις','ἐπιστήμη','דעת'],'esperança':['ἐλπίς','תקוה'],'graça':['χάρις','חן'],'espírito':['πνεῦμα','רוח'],'vida':['ζωή','βίος','חיים'],'morte':['θάνατος','מות'],'lei':['νόμος','תורה'],'discernimento':['διάκρισις'],'justo':['δίκαιος','צדיק'],'insensato':['μωρός','ἄφρων','כסיל'],'tolo':['μωρός','ἄφρων','כסיל'],'louco':['μωρός','ἄφρων'],'bem':['ἀγαθός','טוב'],'mal':['κακός','רע'],'pecado':['ἁμαρτία','חטא'],'perdão':['ἄφεσις','סלח'],'misericórdia':['ἔλεος','חסד'],'humildade':['ταπεινοφροσύνη'],'coragem':['ἀνδρεία'],'felicidade':['εὐδαιμονία'],'tempo':['χρόνος','καιρός','עת'],'deus':['θεός','אלהים'],'homem':['ἄνθρωπος','אדם'],'mulher':['γυνή','אשה'],'luz':['φῶς','אור'],'trevas':['σκότος','חשך'],'coração':['καρδία','לב'],'mente':['νοῦς'],'shalom':['שלום'],'ruach':['רוח'],'ruah':['רוח'],'nephesh':['נפש'],'nefesh':['נפש'],'torah':['תורה'],'tora':['תורה'],'emet':['אמת'],'hesed':['חסד'],'chesed':['חסד'],'hokhmah':['חכמה'],'chokmah':['חכמה'],'dabar':['דבר'],'elohim':['אלהים'],'adam':['אדם'],'ahavah':['אהבה'],'emunah':['אמונה']
+ 'amor':['ἀγάπη','φιλία','ἔρως','אהבה'],'verdade':['ἀλήθεια','אמת'],'justiça':['δίκη','δικαιοσύνη','צדק','משפט'],'sabedoria':['σοφία','חכמה'],'prudência':['φρόνησις'],'liberdade':['ἐλευθερία'],'alma':['ψυχή','נפש'],'razão':['λόγος','νοῦς'],'palavra':['λόγος','ῥῆμα','דבר'],'paz':['εἰρήνη','שלום'],'fé':['πίστις','אמונה'],'virtude':['ἀρετή'],'conhecimento':['γνῶσις','ἐπιστήμη','דעת'],'esperança':['ἐλπίς','תקוה'],'graça':['χάρις','חן'],'espírito':['πνεῦμα','רוח'],'vida':['ζωή','βίος','חיים'],'morte':['θάνατος','מות'],'lei':['νόμος','תורה'],'discernimento':['διάκρισις'],'justo':['δίκαιος','צדיק'],'insensato':['μωρός','ἄφρων','כסיל'],'tolo':['μωρός','ἄφρων','כסיל'],'louco':['μωρός','ἄφρων'],'bem':['ἀγαθός','טוב'],'mal':['κακός','רע'],'pecado':['ἁμαρτία','חטא'],'perdão':['ἄφεσις','סלח'],'misericórdia':['ἔλεος','חסד'],'humildade':['ταπεινοφροσύνη'],'coragem':['ἀνδρεία'],'felicidade':['εὐδαιμονία'],'tempo':['χρόνος','καιρός','עת'],'deus':['θεός','אלהים'],'homem':['ἄνθρωπος','אדם'],'mulher':['γυνή','אשה'],'luz':['φῶς','אור'],'trevas':['σκότος','חשך'],'coração':['καρδία','לב'],'mente':['νοῦς'],'shalom':['שלום'],'ruach':['רוח'],'ruah':['רוח'],'nephesh':['נפש'],'nefesh':['נפש'],'torah':['תורה'],'tora':['תורה'],'emet':['אמת'],'hesed':['חסד'],'chesed':['חסד'],'hokhmah':['חכמה'],'chokmah':['חכמה'],'dabar':['דבר'],'elohim':['אלהים'],'adam':['אדם'],'ahavah':['אהבה'],'emunah':['אמונה']
  };
  const aliasMap=new Map(Object.entries(aliases).map(([k,v])=>[norm(k),v]));
  const nt='Mt Mk Lk Jn Ac Ro 1Co 2Co Ga Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Re'.split(' ');
@@ -20,9 +20,9 @@ window.LexiconEngine=(()=>{
  ['Platão','Fédon','séc. IV a.C.','tlg0059','tlg004','2'],
  ['Platão','Banquete','séc. IV a.C.','tlg0059','tlg011','2'],
  ['Platão','República','séc. IV a.C.','tlg0059','tlg030','2'],
- ['Aristóteles','Ética a Nicômaco','séc. IV a.C.','tlg0086','tlg010','1'],
- ['Aristóteles','Política','séc. IV a.C.','tlg0086','tlg035','1'],
- ['Xenofonte','Memoráveis','séc. IV a.C.','tlg0032','tlg002','1']
+ ['Aristóteles','Ética a Nicômaco','séc. IV a.C.','tlg0086','tlg010','2'],
+ ['Aristóteles','Política','séc. IV a.C.','tlg0086','tlg035','2'],
+ ['Xenofonte','Memoráveis','séc. IV a.C.','tlg0032','tlg002','2']
  ];
  const repos={nt:'morphgnt/sblgnt',ot:'openscriptures/morphhb',cl:'PerseusDL/canonical-greekLit'};
  const src=(repo,path)=>'https://github.com/'+repo+'/blob/master/'+path;
