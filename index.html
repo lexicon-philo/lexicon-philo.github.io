@@ -16,7 +16,7 @@ main{max-width:1160px;margin:0 auto;padding:0 28px 64px;min-height:calc(100vh - 
 .intro h1{font:700 clamp(2.3rem,6.3vw,4.65rem)/1.12 Georgia,serif;letter-spacing:.11em;margin:0 0 13px}
 .project-subtitle{font:400 clamp(1.2rem,2.2vw,1.55rem)/1.5 Georgia,serif;margin:0 0 4px}
 .project-scope{margin:0 0 10px;color:#343434}
-.project-credit{font-size:.875rem;margin:0 0 28px}
+
 .inputrow{display:flex;gap:0;margin:0;border:1px solid #777;min-height:58px;background:#f5f5f5;overflow:hidden;border-radius:4px;box-shadow:0 4px 12px #0000000d}
 .inputrow input{border:0;border-radius:0;background:transparent;font:1.1rem Arial;padding:12px 18px}
 .inputrow .primary{background:#303030;border:0;border-radius:0;padding:12px 26px;font-weight:bold}
@@ -40,30 +40,33 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}main{
 
 /* Ajuste de enquadramento: preservar a consulta e as abas da versão 0.6. */
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-header,footer,.bottom-band{width:100%;max-width:none;margin:0;flex:0 0 auto}
-header{background:#191919}
+header,footer{width:100%;max-width:none;margin:0;flex:0 0 auto}
+header{background:#171717;color:#fff}
 main{width:100%;max-width:1160px;min-height:0;margin:0 auto;flex:1 0 auto;padding:0 28px 16px}
 .search{padding:clamp(30px,7vh,60px) 0 12px}
 .intro h1.project-subtitle{font:400 clamp(1.5rem,2.6vw,2rem)/1.3 Georgia,serif;letter-spacing:0;margin:0 0 8px}
-.project-credit{margin-bottom:24px}
+
 .project-notice{font-size:.75rem;line-height:1.4;padding:8px 0;margin:8px 0 14px}
-footer{background:transparent;color:#454545;padding:12px 28px;border:0;font:12px/1.45 Arial,Helvetica,sans-serif}
-.footerinner{max-width:1104px;align-items:center;gap:4px 16px}
-.footerinner strong{color:inherit;font-family:inherit;font-weight:700}
-.footerinner a{color:inherit}
+footer{background:#171717;color:#eee;padding:16px 28px;border:0;font:13px/1.45 Arial,Helvetica,sans-serif}
+.footerinner{max-width:1104px;align-items:center;gap:8px 20px}
+.footerinner strong{color:#fff;font-family:inherit;font-weight:700}
+.footerinner a{color:#fff}
 .footer-contact{margin:0;font-size:inherit;gap:4px 12px;align-items:center}
-.bottom-band{height:16px;background:#191919}
+.brand{font-size:clamp(1.85rem,3vw,2.25rem)}
+.project-scope{margin-bottom:22px}
+.footer-contact span{color:#ddd}
+
 @media(min-width:601px) and (max-height:650px){
 .top{padding-top:9px;padding-bottom:9px}
 .search{padding-top:24px;padding-bottom:6px}
-.project-credit{margin-bottom:16px}
-.project-scope{margin-bottom:6px}
+
+.project-scope{margin-bottom:16px}
 #modes{margin-top:10px;margin-bottom:6px}
 #language-row{margin:6px 0}
 .project-notice{margin:5px 0 8px}
 main{padding-bottom:8px}
-footer{padding-top:8px;padding-bottom:8px}
-.bottom-band{height:12px}
+footer{padding-top:12px;padding-bottom:12px}
+
 }
 @media(max-width:600px){
 main{padding:0 16px 12px}
@@ -76,12 +79,13 @@ footer{padding:10px 16px}
 
 @media(max-width:600px){
  .top{padding:12px 16px;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ .brand{font-size:clamp(1.55rem,7vw,1.85rem)}
  .topnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
  .topnav button{min-height:40px;padding:7px 4px;text-align:center}
  main{padding:0 12px 12px;min-width:0}
  .search{padding-top:22px}
  .intro h1.project-subtitle{font-size:1.45rem;line-height:1.3}
- .project-credit{margin-bottom:18px}
+ 
  #searchform .inputrow{min-height:48px}
  #searchform input{font-size:16px;padding:10px;min-width:0}
  #searchform .primary{padding:10px 12px}
@@ -108,7 +112,7 @@ footer{padding:10px 16px}
 <body>
 <header><div class="top"><a href="./" class="brand">LEXICON-PHILO<span>Pesquisa acadêmica</span></a><nav class="topnav" aria-label="Navegação principal"><button data-view="search" class="active" aria-current="page">Consulta</button><button data-view="acervo">Acervo</button><button data-view="about">Sobre</button></nav></div></header>
 <main><section data-section="search">
-<section class="search"><div class="intro"><h1 class="project-subtitle">Investigação filosófica e histórico-conceitual</h1><p class="project-scope">Dicionário filológico, etimológico, filosófico e histórico-exegético</p><p class="project-credit">Concepção e curadoria científica: <strong>Profa. Dra. Fabrina Moreira</strong></p>
+<section class="search"><div class="intro"><h1 class="project-subtitle">Investigação filosófica e histórico-conceitual</h1><p class="project-scope">Dicionário filológico, etimológico, filosófico e histórico-exegético</p>
 <form id="searchform"><label for="query" id="query-label" class="sr">Palavra ou conceito</label><div class="inputrow"><input id="query" autocomplete="off" required placeholder="Digite uma palavra ou transliteração"><button type="submit" class="primary">Pesquisar</button></div>
 <div role="group" aria-label="Tipo de investigação" id="modes"><button type="button" data-mode="biblical">Termo bíblico</button><button type="button" data-mode="concept" aria-pressed="true">Termo ou conceito</button><button type="button" data-mode="passage">Passagem bíblica</button></div>
 <div id="language-row"><label for="language">Idioma de entrada:</label><select id="language"><option value="auto">Automático</option><option value="pt">Português</option><option value="gr">Grego</option><option value="he">Hebraico</option><option value="grtr">Transliteração do grego</option><option value="hetr">Transliteração do hebraico</option></select></div></form><div id="choices"></div><p id="status" role="status" aria-live="polite"></p></div></section>
@@ -117,7 +121,7 @@ footer{padding:10px 16px}
 </section>
 <section data-section="acervo" class="info" hidden><h1>Acervo de pesquisa</h1><div class="infoarticle"><h2>Acervo e fontes</h2><div id="sourceinfo"><p>Concepção e curadoria científica: Profa. Dra. Fabrina Moreira.</p><p><a href="https://github.com/morphgnt/sblgnt">MorphGNT / SBLGNT</a> · <a href="https://github.com/openscriptures/morphhb">Open Scriptures / WLC</a> · <a href="https://github.com/PerseusDL/canonical-greekLit">Perseus Digital Library</a> · <a href="https://github.com/blivre/BibliaLivre">Bíblia Livre</a> · <a href="https://github.com/rightingale/lexicon-lsj">LSJ digital</a>.</p><details><summary>Créditos e licenças das fontes abertas</summary><p>SBL Greek New Testament, ed. Michael W. Holmes, Society of Biblical Literature / Logos Bible Software: <a href="https://github.com/Faithlife/SBLGNT/blob/master/LICENSE">CC BY 4.0</a>. MorphGNT / James Tauber, dados morfológicos: <a href="https://github.com/morphgnt/sblgnt">CC BY-SA 3.0</a>.</p><p>Original work of the Open Scriptures Hebrew Bible available at <a href="https://github.com/openscriptures/morphhb">https://github.com/openscriptures/morphhb</a> (texto WLC de domínio público; anotação CC BY 4.0).</p><p>Perseus Digital Library, Tufts University: <a href="https://github.com/PerseusDL/canonical-greekLit">CC BY-SA 4.0, salvo indicação específica</a>. Excerto selecionado e tradução de trabalho por IA, quando disponíveis, mantêm a atribuição e a licença aplicável; não são traduções editoriais do Perseus.</p><p>LSJ 9ª edição (1940), distribuição rightingale/lexicon-lsj: domínio público conforme seu README; créditos Perseus / Helma Dik–Logeion. As sínteses são transformações experimentais, não verbetes integrais.</p></details><p id="acervo-status">Acervo bibliográfico: sínteses públicas de investigação e índice experimental de 3.747 chaves de localização em quatro obras (Abbagnano, Lalande, Peters e Cambridge Greek Lexicon). As buscas são abertas a qualquer termo, mas a cobertura documental não é integral. As obras integrais não são publicadas.</p></div></div></section>
 <section data-section="about" class="info" hidden><h1>Sobre o LEXICON-PHILO</h1><div class="infoarticle"><p>Concepção e curadoria científica: <strong>Profa. Dra. Fabrina Moreira.</strong> <a href="https://lattes.cnpq.br/6728891215182091" target="_blank" rel="noopener noreferrer">Currículo Lattes</a>.</p><p>Doutora em Filosofia pela PUC-SP.</p><p>Investigação filosófica, filológica e histórico-conceitual de termos e passagens, com abordagem acadêmica não confessional.</p><p>As evidências textuais, traduções e análises são acompanhadas de suas fontes. A anterioridade de uma ocorrência não demonstra influência direta entre autores. A edição pública apresenta sínteses bibliográficas próprias e referências documentais; não distribui as obras integrais. O acervo privado permanece na edição pessoal. As análises automáticas são experimentais.</p></div></section>
-</main><footer><div class="footerinner"><div>Concepção e curadoria científica: <strong>Profa. Dra. Fabrina Moreira</strong></div><div class="footer-contact"><a href="mailto:fabrina@usp.br">fabrina@usp.br</a><a href="https://lattes.cnpq.br/6728891215182091" target="_blank" rel="noopener noreferrer">Currículo Lattes</a><span>v0.7 · piloto IA</span></div></div></footer><div class="bottom-band" aria-hidden="true"></div><script>
+</main><footer><div class="footerinner"><div>Concepção e curadoria científica: <strong>Profa. Dra. Fabrina Moreira</strong></div><div class="footer-contact"><a href="mailto:fabrina@usp.br">fabrina@usp.br</a><a href="https://lattes.cnpq.br/6728891215182091" target="_blank" rel="noopener noreferrer">Currículo Lattes</a><span>v0.7.1 · piloto IA</span></div></div></footer><script>
 document.addEventListener('DOMContentLoaded',()=>{
  const modes=document.getElementById('modes'),query=document.getElementById('query');
  query.placeholder='Digite uma palavra ou transliteração';
